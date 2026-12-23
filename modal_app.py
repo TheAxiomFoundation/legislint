@@ -18,7 +18,8 @@ image = (
 )
 
 
-@app.function(image=image, min_containers=1, timeout=30)
+# No container stays up while nobody uses the demo. The first request after a pause waits for one to start.
+@app.function(image=image, min_containers=0, timeout=30)
 @modal.asgi_app()
 def api():
     from fastapi import FastAPI
